@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Navbar from '../components/Navbar';
+import HeroCarousel from '../components/HeroCarousel';
+import Footer from '../components/Footer.astro';
+import FloatingWhatsApp from '../components/FloatingWhatsApp';
+import catalogoData from '../data/catalogo.json';
+import { type CatalogProduct } from '../lib/store';
+
+const base = import.meta.env.BASE_URL;
+const products = catalogoData as CatalogProduct[];
+---
+
+<BaseLayout
+  title="Importadora y Distribuidora GEMAPRIX (gemaprix) | Suministros en La Paz, Bolivia"
+  description="Importadora y Distribuidora GEMAPRIX (gemaprix): 1 año de trayectoria en La Paz proveyendo tóners, tintas, limpieza, papel, escritorio y computación a empresas nacionales e instituciones públicas."
+  canonicalPath=""
+>
+  <Navbar client:load base={base} activePath="inicio" />
+
+  <main>
+    <HeroCarousel client:load base={base} totalProducts={products.length} />
+  </main>
+
+  <Footer base={base} />
+  <FloatingWhatsApp client:load base={base} />
+</BaseLayout>

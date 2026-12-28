@@ -1,0 +1,117 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Navbar from '../../components/Navbar';
+import ProductDetailClient from '../../components/ProductDetailClient';
+import Footer from '../../components/Footer.astro';
+import FloatingWhatsApp from '../../components/FloatingWhatsApp';
+import catalogoData from '../../data/catalogo.json';
+import { type CatalogProduct, LOGO_ASSET, withBase } from '../../lib/store';
+
+export function getStaticPaths() {
+  const products = catalogoData as CatalogProduct[];
+  return products.map((product, index) => {
+    const prevProduct = index > 0 ? products[index - 1] : null;
+    const nextProduct = index < products.length - 1 ? products[index + 1] : null;
+    const relatedProducts = product.relacionados
+      .map((slug) => products.find((p) => p.slug === slug))
+      .filter((p): p is CatalogProduct => Boolean(p));
+
+    return {
+      params: { slug: product.slug },
+      props: {
+        product,
+        prevProduct,
+        nextProduct,
+        relatedProducts
+      }
+    };
+  });
+}
+
+interface Props {
+  product: CatalogProduct;
+  prevProduct: CatalogProduct | null;
+  nextProduct: CatalogProduct | null;
+  relatedProducts: CatalogProduct[];
+}
+
+const { product, prevProduct, nextProduct, relatedProducts } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') || 'https://gemaprix.com.bo';
+const fullImage = product.imagen
+  ? `${siteOrigin}${withBase(base, product.imagen)}`
+  : `${siteOrigin}${withBase(base, LOGO_ASSET)}`;
+
+const productSchema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.nombre,
+    sku: product.sku,
+    brand: {
+      '@type': 'Brand',
+      name: product.marca
+    },
+    category: `${product.categoria} > ${product.subcategoria}`,
+    description: product.descripcion,
+    image: fullImage,
+    offers: {
+      '@type': 'Offer',
+      availability: 'https://schema.org/InStock',
+      priceCurrency: 'BOB',
+      seller: {
+        '@type': 'Organization',
+        name: 'Importadora y Distribuidora GEMAPRIX'
+      }
+    }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: 'Inicio',
+        item: `${siteOrigin}${withBase(base, '')}`
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: 'Catálogo',
+        item: `${siteOrigin}${withBase(base, 'catalogo/')}`
+      },
+      {
+        '@type': 'ListItem',
+        position: 3,
+        name: product.nombre,
+        item: `${siteOrigin}${withBase(base, `producto/${product.slug}/`)}`
+      }
+    ]
+  }
+];
+---
+
+<BaseLayout
+  title={`${product.nombre} (${product.sku}) | GEMAPRIX Bolivia`}
+  description={`Consulta ${product.nombre} marca ${product.marca} (SKU ${product.sku}) en Importadora y Distribuidora GEMAPRIX (gemaprix). Facturación con IVA incluido en La Paz y Bolivia.`}
+  image={product.imagen || LOGO_ASSET}
+  canonicalPath={`producto/${product.slug}/`}
+  schema={productSchema}
+>
+  <Navbar client:load base={base} activePath="producto" />
+
+  <main class="bg-white">
+    <ProductDetailClient
+      client:load
+      product={product}
+      prevProduct={prevProduct}
+      nextProduct={nextProduct}
+      relatedProducts={relatedProducts}
+      base={base}
+    />
+  </main>
+
+  <Footer base={base} />
+  <FloatingWhatsApp client:load base={base} />
+</BaseLayout>
