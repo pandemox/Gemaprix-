@@ -79,10 +79,10 @@ export default function QuotePageClient({ base }: Props) {
   if (items.length === 0) {
     return (
       <div className="max-w-3xl mx-auto px-5 sm:px-8 py-20 text-center">
-        <div className="bg-logo-surface rounded-[2rem] border border-[#072133]/10 p-12">
-          <ClipboardList className="w-14 h-14 text-slate-300 mx-auto mb-5" />
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#072133]">Tu lista de consulta está vacía</h1>
-          <p className="mt-3 text-base text-slate-600">
+        <div className="bg-logo-surface rounded-[2rem] border border-[#18181B]/10 p-12">
+          <ClipboardList className="w-14 h-14 text-zinc-300 mx-auto mb-5" />
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#18181B]">Tu lista de consulta está vacía</h1>
+          <p className="mt-3 text-base text-zinc-600">
             Explora nuestro catálogo de tóners, tintas, limpieza, papel, escritorio y computación para armar tu solicitud de cotización.
           </p>
           <a
@@ -106,14 +106,14 @@ export default function QuotePageClient({ base }: Props) {
           <span className="inline-block rounded-full bg-emerald-50 border border-emerald-200 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-emerald-800">
             Resumen de cotización
           </span>
-          <h1 className="mt-2.5 text-3xl sm:text-4xl font-extrabold text-[#072133]">
+          <h1 className="mt-2.5 text-3xl sm:text-4xl font-extrabold text-[#18181B]">
             Tu lista de consulta ({items.length} {items.length === 1 ? 'producto' : 'productos'})
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-3">
           <a
             href={withBase(base, 'catalogo/')}
-            className="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white hover:border-[#072133] px-5 py-3 text-sm font-bold text-[#072133] transition"
+            className="inline-flex items-center gap-2 rounded-full border border-zinc-300 bg-white hover:border-[#18181B] px-5 py-3 text-sm font-bold text-[#18181B] transition"
           >
             <ArrowLeft className="w-4 h-4" />
             Seguir consultando productos
@@ -136,28 +136,28 @@ export default function QuotePageClient({ base }: Props) {
             return (
               <div
                 key={item.slug}
-                className="bg-white rounded-3xl border border-slate-200 p-5 flex flex-col sm:flex-row sm:items-center gap-5 shadow-xs"
+                className="bg-white rounded-3xl border border-zinc-200 p-5 flex flex-col sm:flex-row sm:items-center gap-5 shadow-xs"
               >
                 <a
                   href={withBase(base, `producto/${item.slug}/`)}
-                  className="w-24 h-24 rounded-2xl bg-logo-surface border border-[#072133]/8 p-2.5 shrink-0 flex items-center justify-center"
+                  className="w-24 h-24 rounded-2xl bg-logo-surface border border-[#18181B]/8 p-2.5 shrink-0 flex items-center justify-center"
                 >
                   {imgSrc ? (
                     <img src={imgSrc} alt={item.nombre} className="w-full h-full object-contain" />
                   ) : (
-                    <Package className="w-8 h-8 text-slate-300" />
+                    <Package className="w-8 h-8 text-zinc-300" />
                   )}
                 </a>
 
                 <div className="flex-1 min-w-0">
                   <a
                     href={withBase(base, `producto/${item.slug}/`)}
-                    className="text-base font-extrabold text-[#072133] hover:text-[#0089A3] line-clamp-2"
+                    className="text-base font-extrabold text-[#18181B] hover:text-[#3F3F46] line-clamp-2"
                   >
                     {item.nombre}
                   </a>
-                  <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500">
-                    <span className="font-mono font-bold text-slate-700">{item.sku}</span>
+                  <div className="mt-1.5 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-zinc-500">
+                    <span className="font-mono font-bold text-zinc-700">{item.sku}</span>
                     <span>-</span>
                     <span>{item.marca}</span>
                     <span>-</span>
@@ -166,12 +166,12 @@ export default function QuotePageClient({ base }: Props) {
                 </div>
 
                 <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
-                  <div className="inline-flex items-center rounded-full border border-slate-300 bg-logo-surface p-1">
+                  <div className="inline-flex items-center rounded-full border border-zinc-300 bg-logo-surface p-1">
                     <button
                       type="button"
                       onClick={() => updateQuoteQty(item.slug, item.cantidad - 1)}
                       aria-label="Restar unidad"
-                      className="w-9 h-9 rounded-full inline-flex items-center justify-center text-[#072133] hover:bg-white cursor-pointer"
+                      className="w-9 h-9 rounded-full inline-flex items-center justify-center text-[#18181B] hover:bg-white cursor-pointer"
                     >
                       <Minus className="w-4 h-4" />
                     </button>
@@ -181,13 +181,13 @@ export default function QuotePageClient({ base }: Props) {
                       max={9999}
                       value={item.cantidad}
                       onChange={(e) => updateQuoteQty(item.slug, parseInt(e.target.value, 10) || 1)}
-                      className="w-14 text-center text-base font-extrabold text-[#072133] bg-transparent focus:outline-none"
+                      className="w-14 text-center text-base font-extrabold text-[#18181B] bg-transparent focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => updateQuoteQty(item.slug, item.cantidad + 1)}
                       aria-label="Sumar unidad"
-                      className="w-9 h-9 rounded-full inline-flex items-center justify-center text-[#072133] hover:bg-white cursor-pointer"
+                      className="w-9 h-9 rounded-full inline-flex items-center justify-center text-[#18181B] hover:bg-white cursor-pointer"
                     >
                       <Plus className="w-4 h-4" />
                     </button>
@@ -197,7 +197,7 @@ export default function QuotePageClient({ base }: Props) {
                     type="button"
                     onClick={() => removeFromQuote(item.slug)}
                     aria-label="Quitar producto"
-                    className="w-10 h-10 rounded-full inline-flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
+                    className="w-10 h-10 rounded-full inline-flex items-center justify-center text-zinc-400 hover:text-rose-600 hover:bg-rose-50 transition cursor-pointer"
                   >
                     <Trash2 className="w-5 h-5" />
                   </button>
@@ -207,15 +207,15 @@ export default function QuotePageClient({ base }: Props) {
           })}
         </div>
 
-        <aside className="lg:col-span-5 bg-logo-surface rounded-[2rem] border border-[#072133]/10 p-7 sm:p-8">
-          <h2 className="text-xl font-extrabold text-[#072133]">Datos para enviar tu cotización</h2>
-          <p className="mt-1.5 text-sm text-slate-600">
+        <aside className="lg:col-span-5 bg-logo-surface rounded-[2rem] border border-[#18181B]/10 p-7 sm:p-8">
+          <h2 className="text-xl font-extrabold text-[#18181B]">Datos para enviar tu cotización</h2>
+          <p className="mt-1.5 text-sm text-zinc-600">
             Completa tus datos opcionales y enviaremos el detalle ordenado directamente a nuestro WhatsApp de atención.
           </p>
 
           <div className="mt-6 space-y-4">
             <div>
-              <label htmlFor="q-nombre" className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+              <label htmlFor="q-nombre" className="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1.5">
                 Nombre de contacto
               </label>
               <input
@@ -224,12 +224,12 @@ export default function QuotePageClient({ base }: Props) {
                 value={nombre}
                 onChange={(e) => setNombre(e.target.value)}
                 placeholder="Ej. Lic. Carlos Mendoza"
-                className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm sm:text-base text-[#072133] focus:border-[#00A8C6] focus:outline-none"
+                className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3.5 text-sm sm:text-base text-[#18181B] focus:border-[#18181B] focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="q-empresa" className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+              <label htmlFor="q-empresa" className="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1.5">
                 Empresa, hospital o institución
               </label>
               <input
@@ -238,19 +238,19 @@ export default function QuotePageClient({ base }: Props) {
                 value={empresa}
                 onChange={(e) => setEmpresa(e.target.value)}
                 placeholder="Ej. Ministerio / Clínica / Empresa"
-                className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm sm:text-base text-[#072133] focus:border-[#00A8C6] focus:outline-none"
+                className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3.5 text-sm sm:text-base text-[#18181B] focus:border-[#18181B] focus:outline-none"
               />
             </div>
 
             <div>
-              <label htmlFor="q-ciudad" className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+              <label htmlFor="q-ciudad" className="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1.5">
                 Ciudad de entrega
               </label>
               <select
                 id="q-ciudad"
                 value={ciudad}
                 onChange={(e) => setCiudad(e.target.value)}
-                className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm sm:text-base text-[#072133] focus:border-[#00A8C6] focus:outline-none"
+                className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3.5 text-sm sm:text-base text-[#18181B] focus:border-[#18181B] focus:outline-none"
               >
                 {CIUDADES.map((c) => (
                   <option key={c} value={c}>
@@ -261,7 +261,7 @@ export default function QuotePageClient({ base }: Props) {
             </div>
 
             <div>
-              <label htmlFor="q-notas" className="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+              <label htmlFor="q-notas" className="block text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1.5">
                 Observaciones adicionales
               </label>
               <textarea
@@ -270,14 +270,14 @@ export default function QuotePageClient({ base }: Props) {
                 value={notas}
                 onChange={(e) => setNotas(e.target.value)}
                 placeholder="Ej. Requerimos proforma con NIT o entrega urgente"
-                className="w-full rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-sm sm:text-base text-[#072133] focus:border-[#00A8C6] focus:outline-none"
+                className="w-full rounded-2xl border border-zinc-200 bg-white px-4 py-3.5 text-sm sm:text-base text-[#18181B] focus:border-[#18181B] focus:outline-none"
               />
             </div>
           </div>
 
-          <div className="mt-6 pt-5 border-t border-slate-200 flex items-center justify-between text-base">
-            <span className="text-slate-600">Total acumulado</span>
-            <span className="font-extrabold text-[#072133]">
+          <div className="mt-6 pt-5 border-t border-zinc-200 flex items-center justify-between text-base">
+            <span className="text-zinc-600">Total acumulado</span>
+            <span className="font-extrabold text-[#18181B]">
               {items.length} refs / {totalUnidades} unidades
             </span>
           </div>
@@ -296,7 +296,7 @@ export default function QuotePageClient({ base }: Props) {
             <button
               type="button"
               onClick={handleCopy}
-              className="w-full min-h-12 inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white hover:border-[#072133] text-[#072133] font-bold text-sm px-5 py-3 transition cursor-pointer"
+              className="w-full min-h-12 inline-flex items-center justify-center gap-2 rounded-full border border-zinc-300 bg-white hover:border-[#18181B] text-[#18181B] font-bold text-sm px-5 py-3 transition cursor-pointer"
             >
               {copied ? <Check className="w-4 h-4 text-[#00B87C]" /> : <Copy className="w-4 h-4" />}
               <span>{copied ? 'Detalle copiado al portapapeles' : 'Copiar resumen de consulta'}</span>

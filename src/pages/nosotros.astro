@@ -1,138 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar';
+import NosotrosPanel from '../components/panels/NosotrosPanel.astro';
 import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp';
-import { LOGO_ASSET, withBase } from '../lib/store';
 
 const base = import.meta.env.BASE_URL;
-
-const valores = [
-  { titulo: 'Confianza', texto: 'Construimos relaciones comerciales transparentes y duraderas.' },
-  { titulo: 'Calidad', texto: 'Seleccionamos productos que responden a las necesidades de nuestros clientes.' },
-  { titulo: 'Compromiso', texto: 'Cumplimos con responsabilidad cada compromiso comercial.' },
-  { titulo: 'Eficiencia', texto: 'Ofrecemos soluciones ágiles y oportunas de abastecimiento.' },
-  { titulo: 'Orientación al cliente', texto: 'Trabajamos para satisfacer las expectativas de quienes confían en nosotros.' }
-];
-
-const entidades = [
-  'Ministerio de la Presidencia',
-  'Órgano Electoral',
-  'Órgano Judicial',
-  'Empresas Nacionales en La Paz',
-  'Instituciones Públicas y Privadas'
-];
 ---
 
 <BaseLayout
   title="Nosotros | Importadora y Distribuidora GEMAPRIX Bolivia"
-  description="Conoce quiénes somos en Importadora y Distribuidora GEMAPRIX: misión, visión, valores y 1 año de experiencia trabajando con empresas nacionales e instituciones públicas en La Paz."
+  description="Conoce quiénes somos en Importadora y Distribuidora GEMAPRIX: misión, visión, valores y experiencia a nivel nacional con envíos a todo el país."
   canonicalPath="nosotros/"
 >
   <Navbar client:load base={base} activePath="nosotros" />
 
-  <main class="bg-white">
-    <section class="bg-logo-surface border-b border-[#072133]/10 py-12 sm:py-16">
-      <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-        <div class="lg:col-span-8">
-          <div class="flex items-center gap-3">
-            <span class="w-8 h-1 rounded-full bg-[#00B87C]"></span>
-            <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#0089A3]">
-              Sobre GEMAPRIX
-            </span>
-          </div>
-          <h1 class="mt-3 text-3xl sm:text-5xl font-extrabold text-[#072133] tracking-tight">
-            ¿Quiénes Somos?
-          </h1>
-          <div class="mt-5 space-y-4 text-base sm:text-lg text-[#072133]/85 leading-relaxed">
-            <p>
-              En <strong>IMPORTADORA Y DISTRIBUIDORA GEMAPRIX</strong> somos una empresa boliviana dedicada a la comercialización y distribución de productos y suministros para oficinas, empresas e instituciones. Contamos con una amplia variedad de productos en las líneas de papelería, material de escritorio, artículos de oficina, productos de limpieza, material eléctrico y suministros en general.
-            </p>
-            <p>
-              Trabajamos con una visión orientada a la calidad, la eficiencia y la satisfacción de nuestros clientes, ofreciendo soluciones de abastecimiento con precios competitivos, atención personalizada y cumplimiento oportuno. En GEMAPRIX creemos que un buen servicio comienza con la confianza y se fortalece con cada compromiso cumplido.
-            </p>
-          </div>
-        </div>
-
-        <div class="lg:col-span-4 flex flex-col items-center text-center">
-          <img
-            src={withBase(base, LOGO_ASSET)}
-            alt="Importadora y Distribuidora GEMAPRIX"
-            class="w-56 sm:w-64 h-auto object-contain"
-          />
-        </div>
-      </div>
-    </section>
-
-    <section class="py-12 sm:py-16">
-      <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-          <article class="rounded-3xl bg-white border border-slate-200 border-t-4 border-t-[#00B87C] p-7 sm:p-9 shadow-xs">
-            <h2 class="text-2xl font-extrabold text-[#072133]">Nuestra Misión</h2>
-            <p class="mt-4 text-base text-slate-600 leading-relaxed">
-              Brindar soluciones integrales de abastecimiento mediante la comercialización y distribución de productos de calidad, ofreciendo variedad, precios competitivos y un servicio eficiente que responda a las necesidades de nuestros clientes, contribuyendo al desarrollo y funcionamiento de empresas e instituciones.
-            </p>
-          </article>
-
-          <article class="rounded-3xl bg-white border border-slate-200 border-t-4 border-t-[#00A8C6] p-7 sm:p-9 shadow-xs">
-            <h2 class="text-2xl font-extrabold text-[#072133]">Nuestra Visión</h2>
-            <p class="mt-4 text-base text-slate-600 leading-relaxed">
-              Consolidarnos como una empresa referente a nivel nacional en la comercialización y distribución de suministros para oficinas e instituciones, reconocida por nuestra calidad, confiabilidad, capacidad de respuesta e innovación, construyendo relaciones comerciales duraderas basadas en la excelencia y la satisfacción de nuestros clientes.
-            </p>
-          </article>
-        </div>
-
-        <article class="rounded-3xl bg-logo-surface border border-[#072133]/10 p-7 sm:p-10">
-          <span class="inline-block rounded-full bg-white border border-[#072133]/12 px-4 py-1 text-xs font-extrabold uppercase tracking-wider text-[#0089A3]">
-            1 año de recorrido en La Paz
-          </span>
-          <h2 class="mt-3 text-2xl sm:text-3xl font-extrabold text-[#072133]">Nuestra Experiencia</h2>
-          <div class="mt-4 space-y-4 text-base text-[#072133]/85 leading-relaxed max-w-4xl">
-            <p>
-              Contamos con 1 año de recorrido vendiendo con empresas nacionales en el área de La Paz y experiencia en la comercialización y provisión de bienes para instituciones públicas y empresas privadas, atendiendo diferentes requerimientos de abastecimiento. A través de nuestra participación en procesos de contratación y operaciones comerciales, hemos fortalecido nuestra capacidad de gestión, coordinación con proveedores, organización logística y cumplimiento de especificaciones técnicas y condiciones de entrega.
-            </p>
-            <p>
-              Nuestra experiencia nos permite ofrecer soluciones oportunas, productos adecuados y un servicio responsable, respaldado por el compromiso de cumplir con las expectativas de nuestros clientes.
-            </p>
-          </div>
-
-          <div class="mt-6 flex flex-wrap gap-2.5">
-            {entidades.map((entidad) => (
-              <span class="rounded-full bg-white border border-[#072133]/12 px-4 py-2 text-sm font-bold text-[#072133]">
-                {entidad}
-              </span>
-            ))}
-          </div>
-        </article>
-
-        <div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-[#072133] mb-6">Nuestros Valores</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {valores.map((v) => (
-              <div class="rounded-3xl bg-white border border-slate-200 p-6 shadow-xs">
-                <h3 class="text-lg font-extrabold text-[#072133]">{v.titulo}</h3>
-                <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">{v.texto}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div class="pt-4 flex flex-wrap gap-3">
-          <a
-            href={withBase(base, 'catalogo/')}
-            class="inline-flex items-center justify-center rounded-full bg-[#00B87C] hover:bg-[#009E69] text-white font-bold text-sm sm:text-base px-7 py-3.5 transition"
-          >
-            Ver Catálogo de Productos
-          </a>
-          <a
-            href={withBase(base, 'contacto/')}
-            class="inline-flex items-center justify-center rounded-full border-2 border-[#072133] text-[#072133] hover:bg-[#072133] hover:text-white font-bold text-sm sm:text-base px-7 py-3.5 transition"
-          >
-            Contactar a GEMAPRIX
-          </a>
-        </div>
-      </div>
-    </section>
+  <main>
+    <NosotrosPanel base={base} />
   </main>
 
   <Footer base={base} />

@@ -1,0 +1,127 @@
+---
+import { CLIENT_COMPANIES, LOGO_ASSET, withBase } from '../../lib/store';
+
+interface Props {
+  base: string;
+}
+
+const { base } = Astro.props;
+
+const valores = [
+  { titulo: 'Confianza', texto: 'Construimos relaciones comerciales transparentes y duraderas.', color: '#18181B' },
+  { titulo: 'Calidad', texto: 'Seleccionamos productos que responden a las necesidades de nuestros clientes.', color: '#EAB308' },
+  { titulo: 'Compromiso', texto: 'Cumplimos con responsabilidad cada compromiso comercial.', color: '#DB2777' },
+  { titulo: 'Eficiencia', texto: 'Ofrecemos soluciones ágiles y oportunas de abastecimiento.', color: '#16A34A' },
+  { titulo: 'Orientación al cliente', texto: 'Trabajamos para satisfacer las expectativas de quienes confían en nosotros.', color: '#65A30D' }
+];
+---
+
+<div class="bg-white">
+  <section class="bg-logo-surface border-b border-zinc-200 py-12 sm:py-16">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-8">
+        <h1 class="text-3xl sm:text-5xl font-black text-zinc-950 tracking-tight">
+          ¿Quiénes Somos?
+        </h1>
+        <div class="mt-5 space-y-4 text-base sm:text-lg text-zinc-700 leading-relaxed text-justify">
+          <p>
+            En <strong>IMPORTADORA Y DISTRIBUIDORA GEMAPRIX</strong> somos una empresa boliviana dedicada a la comercialización y distribución de productos y suministros para oficinas, empresas e instituciones. Contamos con una amplia variedad de productos en las líneas de papelería, material de escritorio, artículos de oficina, productos de limpieza, material eléctrico y suministros en general.
+          </p>
+          <p>
+            Trabajamos con una visión orientada a la calidad, la eficiencia y la satisfacción de nuestros clientes, ofreciendo soluciones de abastecimiento con precios competitivos, atención personalizada y cumplimiento oportuno. En GEMAPRIX creemos que un buen servicio comienza con la confianza y se fortalece con cada compromiso cumplido.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 flex flex-col items-center text-center">
+        <img
+          src={withBase(base, LOGO_ASSET)}
+          alt="Importadora y Distribuidora GEMAPRIX"
+          class="w-56 sm:w-64 h-auto object-contain"
+        />
+        <span class="mt-4 inline-flex items-center rounded-full bg-zinc-900 text-[#FACC15] px-5 py-1.5 text-xs font-extrabold uppercase tracking-wide">
+          Envíos a todo el país
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-12 sm:py-16">
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 space-y-12">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <article class="rounded-3xl bg-[#F7F7F5] border border-zinc-200 border-t-4 border-t-zinc-900 p-7 sm:p-9">
+          <h2 class="text-2xl font-extrabold text-zinc-950">Nuestra Misión</h2>
+          <p class="mt-4 text-base text-zinc-700 leading-relaxed text-justify">
+            Brindar soluciones integrales de abastecimiento mediante la comercialización y distribución de productos de calidad, ofreciendo variedad, precios competitivos y un servicio eficiente que responda a las necesidades de nuestros clientes, contribuyendo al desarrollo y funcionamiento de empresas e instituciones.
+          </p>
+        </article>
+
+        <article class="rounded-3xl bg-[#F7F7F5] border border-zinc-200 border-t-4 border-t-[#EAB308] p-7 sm:p-9">
+          <h2 class="text-2xl font-extrabold text-zinc-950">Nuestra Visión</h2>
+          <p class="mt-4 text-base text-zinc-700 leading-relaxed text-justify">
+            Consolidarnos como una empresa referente a nivel nacional en la comercialización y distribución de suministros para oficinas e instituciones, reconocida por nuestra calidad, confiabilidad, capacidad de respuesta e innovación, construyendo relaciones comerciales duraderas basadas en la excelencia y la satisfacción de nuestros clientes.
+          </p>
+        </article>
+      </div>
+
+      <article class="rounded-[2rem] bg-zinc-900 text-white p-7 sm:p-10 shadow-lg">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Nuestra Experiencia</h2>
+        <div class="mt-4 space-y-4 text-base text-zinc-200 leading-relaxed text-justify max-w-5xl">
+          <p>
+            Contamos con experiencia a nivel nacional en la comercialización y provisión de bienes para instituciones públicas y empresas privadas, atendiendo diferentes requerimientos de abastecimiento con envíos coordinados a todo el país. A través de nuestra participación en procesos de contratación y operaciones comerciales, hemos fortalecido nuestra capacidad de gestión, coordinación con proveedores, organización logística y cumplimiento de especificaciones técnicas y condiciones de entrega.
+          </p>
+          <p>
+            Nuestra experiencia nos permite ofrecer soluciones oportunas, productos adecuados y un servicio responsable, respaldado por el compromiso de cumplir con las expectativas de nuestros clientes.
+          </p>
+        </div>
+
+        <div class="mt-8 pt-7 border-t border-white/15">
+          <h3 class="text-sm font-extrabold uppercase tracking-wider text-[#FACC15] mb-4">
+            Instituciones y empresas con las que trabajamos
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+            {CLIENT_COMPANIES.map((entity) => (
+              <div
+                style={`border-left: 4px solid ${entity.acento === '#18181B' ? '#FACC15' : entity.acento};`}
+                class="rounded-2xl bg-white/10 border border-white/15 px-4 py-3.5"
+              >
+                <p class="text-sm font-extrabold text-white leading-snug">{entity.nombre}</p>
+                <p class="mt-1 text-xs text-zinc-300 font-medium">{entity.sector}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </article>
+
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-zinc-950 mb-6">Nuestros Valores</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {valores.map((v) => (
+            <div
+              style={`border-top: 4px solid ${v.color};`}
+              class="rounded-3xl bg-white border border-zinc-200 p-6 shadow-xs"
+            >
+              <h3 class="text-lg font-extrabold text-zinc-950">{v.titulo}</h3>
+              <p class="mt-2 text-sm sm:text-base text-zinc-600 leading-relaxed text-justify">{v.texto}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="pt-4 flex flex-wrap gap-3">
+        <a
+          href={withBase(base, 'catalogo/')}
+          class="inline-flex items-center justify-center rounded-full bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-sm sm:text-base px-7 py-3.5 transition"
+        >
+          Ver Catálogo de Productos
+        </a>
+        <a
+          href={withBase(base, 'contacto/')}
+          class="inline-flex items-center justify-center rounded-full border-2 border-zinc-900 text-zinc-900 hover:bg-[#FACC15] hover:border-[#FACC15] font-bold text-sm sm:text-base px-7 py-3.5 transition"
+        >
+          Contactar a GEMAPRIX
+        </a>
+      </div>
+    </div>
+  </section>
+</div>

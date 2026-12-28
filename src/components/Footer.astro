@@ -9,7 +9,7 @@ const { base } = Astro.props;
 const whatsappDirect = buildGeneralWhatsAppUrl();
 ---
 
-<footer class="bg-[#072133] text-slate-200">
+<footer class="bg-zinc-900 text-zinc-200 border-t-4 border-[#FACC15]">
   <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
     <div>
       <div class="inline-flex items-center justify-center rounded-2xl bg-logo-surface px-4 py-3">
@@ -19,19 +19,19 @@ const whatsappDirect = buildGeneralWhatsAppUrl();
           class="h-16 w-auto object-contain"
         />
       </div>
-      <p class="mt-4 text-sm text-slate-300 leading-relaxed">
-        Importadora y Distribuidora GEMAPRIX: 1 año de trayectoria en La Paz abasteciendo a empresas nacionales e instituciones públicas como el Ministerio de la Presidencia, Órgano Electoral y Órgano Judicial.
+      <p class="mt-4 text-sm text-zinc-300 leading-relaxed text-justify">
+        Importadora y Distribuidora GEMAPRIX: experiencia a nivel nacional con envíos a todo el país, abasteciendo a empresas privadas e instituciones públicas con respaldo y facturación legal.
       </p>
     </div>
 
     <div>
-      <h2 class="text-sm font-extrabold uppercase tracking-wider text-white">Líneas del catálogo</h2>
-      <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
+      <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#FACC15]">Líneas del catálogo</h2>
+      <ul class="mt-4 space-y-2.5 text-sm text-zinc-300">
         {MAIN_CATEGORIES.map((cat) => (
           <li>
             <a
               href={withBase(base, `catalogo/?cat=${encodeURIComponent(cat)}`)}
-              class="hover:text-[#00B87C] transition"
+              class="hover:text-white transition"
             >
               {CATEGORY_LABELS[cat]}
             </a>
@@ -41,11 +41,11 @@ const whatsappDirect = buildGeneralWhatsAppUrl();
     </div>
 
     <div>
-      <h2 class="text-sm font-extrabold uppercase tracking-wider text-white">Navegación y contacto</h2>
-      <ul class="mt-4 space-y-2.5 text-sm text-slate-300">
-        <li><a href={withBase(base, 'nosotros/')} class="hover:text-[#00B87C] transition">Sobre GEMAPRIX</a></li>
-        <li><a href={withBase(base, 'catalogo/')} class="hover:text-[#00B87C] transition">Catálogo completo</a></li>
-        <li><a href={withBase(base, 'contacto/')} class="hover:text-[#00B87C] transition">Atención en La Paz y Bolivia</a></li>
+      <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#FACC15]">Navegación y contacto</h2>
+      <ul class="mt-4 space-y-2.5 text-sm text-zinc-300">
+        <li><a href={withBase(base, 'nosotros/')} class="hover:text-white transition">Sobre GEMAPRIX</a></li>
+        <li><a href={withBase(base, 'catalogo/')} class="hover:text-white transition">Catálogo completo</a></li>
+        <li><a href={withBase(base, 'contacto/')} class="hover:text-white transition">Envíos a toda Bolivia</a></li>
         <li>WhatsApp: +591 74463195</li>
         <li>Horario: Lun a Vie 8:30 - 18:30 | Sáb 9:00 - 13:00</li>
       </ul>
@@ -54,13 +54,13 @@ const whatsappDirect = buildGeneralWhatsAppUrl();
           href={whatsappDirect}
           target="_blank"
           rel="noopener noreferrer"
-          class="inline-flex items-center justify-center rounded-full bg-[#00B87C] hover:bg-[#009E69] text-white text-sm font-bold px-5 py-2.5 transition"
+          class="inline-flex items-center justify-center rounded-full bg-[#FACC15] hover:bg-white text-zinc-950 text-sm font-extrabold px-5 py-2.5 transition"
         >
           Pedir información
         </a>
         <a
           href={withBase(base, 'cotizacion/')}
-          class="inline-flex items-center justify-center rounded-full border border-slate-500 hover:border-white text-white text-sm font-bold px-5 py-2.5 transition"
+          class="inline-flex items-center justify-center rounded-full border border-zinc-500 hover:border-[#FACC15] hover:text-[#FACC15] text-white text-sm font-bold px-5 py-2.5 transition"
         >
           Ver mi consulta
         </a>
@@ -68,9 +68,9 @@ const whatsappDirect = buildGeneralWhatsAppUrl();
     </div>
 
     <div>
-      <h2 class="text-sm font-extrabold uppercase tracking-wider text-white">Redes oficiales</h2>
-      <p class="mt-4 text-sm text-slate-300 leading-relaxed">
-        Canales oficiales de GEMAPRIX para novedades, promociones y atención corporativa.
+      <h2 class="text-sm font-extrabold uppercase tracking-wider text-[#FACC15]">Redes oficiales</h2>
+      <p class="mt-4 text-sm text-zinc-300 leading-relaxed text-justify">
+        Canales oficiales de GEMAPRIX para novedades, promociones y atención corporativa en todo el país.
       </p>
       <div class="mt-4 flex flex-wrap gap-2">
         {SOCIAL_LINKS.map((net) =>
@@ -79,12 +79,12 @@ const whatsappDirect = buildGeneralWhatsAppUrl();
               href={net.url}
               target="_blank"
               rel="noopener noreferrer"
-              class="rounded-full border border-slate-500 hover:border-[#00B87C] hover:bg-[#00B87C] text-white text-xs font-bold px-4 py-2 transition"
+              class="rounded-full border border-zinc-500 hover:border-[#FACC15] hover:bg-[#FACC15] hover:text-zinc-950 text-white text-xs font-bold px-4 py-2 transition"
             >
               {net.name}
             </a>
           ) : (
-            <span class="rounded-full border border-white/15 bg-white/5 text-slate-300 text-xs font-semibold px-3.5 py-2">
+            <span class="rounded-full border border-white/15 bg-white/5 text-zinc-300 text-xs font-semibold px-3.5 py-2">
               {net.name} (próximamente)
             </span>
           )
@@ -94,8 +94,8 @@ const whatsappDirect = buildGeneralWhatsAppUrl();
   </div>
 
   <div class="border-t border-white/10">
-    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
-      <p>Importadora y Distribuidora GEMAPRIX (gemaprix) - Bolivia.</p>
+    <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-400">
+      <p>Importadora y Distribuidora GEMAPRIX (gemaprix) - Experiencia nacional con envíos a toda Bolivia.</p>
       <p>Todos los productos cuentan con respaldo y facturación con IVA.</p>
     </div>
   </div>

@@ -6,7 +6,12 @@
 }
 
 :root {
-  --logo-bg: #FDFAF5;
+  --logo-bg: #FAF8F4;
+  --brand-ink: #18181B;
+  --brand-surface: #F4F4F2;
+  --brand-yellow: #FACC15;
+  --brand-green: #16A34A;
+  --brand-magenta: #DB2777;
 }
 
 html {
@@ -16,9 +21,18 @@ html {
 
 body {
   background-color: #ffffff;
-  color: #072133;
+  color: #18181B;
 }
 
 .bg-logo-surface {
   background-color: var(--logo-bg);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

@@ -1,117 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Navbar from '../components/Navbar';
+import ContactoPanel from '../components/panels/ContactoPanel.astro';
 import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp';
-import { buildGeneralWhatsAppUrl, SOCIAL_LINKS, withBase } from '../lib/store';
 
 const base = import.meta.env.BASE_URL;
-const whatsappDirect = buildGeneralWhatsAppUrl();
 ---
 
 <BaseLayout
   title="Contacto | Importadora y Distribuidora GEMAPRIX Bolivia"
-  description="Contáctanos en La Paz para cotizaciones de tóners, tintas, limpieza institucional, papel, escritorio y material de computación con facturación e IVA incluido."
+  description="Contáctanos para cotizaciones de tóners, tintas, limpieza institucional, papel, escritorio y computación con facturación e IVA incluido y envíos a todo el país."
   canonicalPath="contacto/"
 >
   <Navbar client:load base={base} activePath="contacto" />
 
-  <main class="bg-white min-h-[70vh]">
-    <section class="bg-logo-surface border-b border-[#072133]/10 py-12 sm:py-16">
-      <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12">
-        <div class="flex items-center gap-3">
-          <span class="w-8 h-1 rounded-full bg-[#00B87C]"></span>
-          <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-[#0089A3]">
-            Atención directa
-          </span>
-        </div>
-        <h1 class="mt-3 text-3xl sm:text-5xl font-extrabold text-[#072133] tracking-tight">
-          Contacto y Cotizaciones
-        </h1>
-        <p class="mt-4 text-base sm:text-lg text-[#072133]/80 max-w-2xl">
-          Atendemos pedidos corporativos, procesos de contratación e instituciones en La Paz y con envíos coordinados a toda Bolivia.
-        </p>
-      </div>
-    </section>
-
-    <section class="py-12 sm:py-16">
-      <div class="max-w-[1400px] mx-auto px-5 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-          <div class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-7 shadow-xs">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-[#0089A3]">Ubicación</span>
-            <h2 class="mt-2 text-xl font-extrabold text-[#072133]">La Paz, Bolivia</h2>
-            <p class="mt-2 text-sm sm:text-base text-slate-600">
-              Cobertura directa en La Paz y El Alto, con despachos coordinados a todos los departamentos del país.
-            </p>
-          </div>
-
-          <div class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-7 shadow-xs">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-[#0089A3]">Horario de atención</span>
-            <h2 class="mt-2 text-xl font-extrabold text-[#072133]">Lunes a Sábado</h2>
-            <p class="mt-2 text-sm sm:text-base text-slate-600">
-              Lunes a Viernes de 8:30 a 18:30.<br />Sábados de 9:00 a 13:00.
-            </p>
-          </div>
-
-          <div class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-7 shadow-xs">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-[#0089A3]">Facturación</span>
-            <h2 class="mt-2 text-xl font-extrabold text-[#072133]">Todos los productos incluyen IVA</h2>
-            <p class="mt-2 text-sm sm:text-base text-slate-600">
-              Respaldo documental completo para empresas privadas, clínicas, hospitales e instituciones públicas.
-            </p>
-          </div>
-
-          <div class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-7 shadow-xs">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-[#0089A3]">Redes oficiales</span>
-            <h2 class="mt-2 text-xl font-extrabold text-[#072133]">Canales digitales</h2>
-            <div class="mt-3 flex flex-wrap gap-2">
-              {SOCIAL_LINKS.map((net) =>
-                net.active && net.url ? (
-                  <a
-                    href={net.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="rounded-full bg-[#072133] hover:bg-[#00B87C] text-white text-xs font-bold px-3.5 py-1.5 transition"
-                  >
-                    {net.name}
-                  </a>
-                ) : (
-                  <span class="rounded-full bg-slate-100 text-slate-600 text-xs font-semibold px-3.5 py-1.5">
-                    {net.name} (próximamente)
-                  </span>
-                )
-              )}
-            </div>
-          </div>
-        </div>
-
-        <aside class="lg:col-span-5 rounded-[2rem] bg-logo-surface border border-[#072133]/10 p-7 sm:p-9 flex flex-col justify-between">
-          <div>
-            <h2 class="text-2xl font-extrabold text-[#072133]">¿Necesitas una cotización rápida?</h2>
-            <p class="mt-3 text-base text-[#072133]/80 leading-relaxed">
-              Puedes escribirnos directamente por WhatsApp o armar tu lista con cantidades exactas desde nuestro catálogo y enviárnosla en un clic.
-            </p>
-          </div>
-
-          <div class="mt-8 space-y-3">
-            <a
-              href={whatsappDirect}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="w-full inline-flex items-center justify-center rounded-full bg-[#00B87C] hover:bg-[#009E69] text-white font-bold text-base px-6 py-4 shadow-md shadow-emerald-600/20 transition"
-            >
-              Consultar por WhatsApp (+591 74463195)
-            </a>
-            <a
-              href={withBase(base, 'catalogo/')}
-              class="w-full inline-flex items-center justify-center rounded-full border-2 border-[#072133] bg-white hover:bg-[#072133] text-[#072133] hover:text-white font-bold text-base px-6 py-3.5 transition"
-            >
-              Ir al Catálogo de Productos
-            </a>
-          </div>
-        </aside>
-      </div>
-    </section>
+  <main>
+    <ContactoPanel base={base} />
   </main>
 
   <Footer base={base} />
